@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO (Generative Engine Optimization) Audit Hub</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons via CDN for modern premium icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="cpu"></i>
+        </div>
+        <span class="logo-text">GEO<span>AUDIT</span></span>
+      </div>
+      
+      <!-- Live Trend Tracker -->
+      <div class="trend-tracker">
+        <span class="trend-badge">LIVE TRACKER</span>
+        <div class="trend-carousel">
+          <div class="trend-item">Gemini 1.5 Update: Cite Weight Increased (+14%)</div>
+          <div class="trend-item">GPT-4o Agentic Search crawling frequency doubled</div>
+          <div class="trend-item">Perplexity Core Ranker: Authority & Structured tables highly favored</div>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <a href="#simulator" class="nav-link">AI Simulator</a>
+        <a href="#metrics" class="nav-link">GEO Standards</a>
+        <button class="btn btn-secondary btn-sm" onclick="window.print()">
+          <i data-lucide="download" class="icon-sm"></i> Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero / URL Input Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-content">
+        <div class="badge">GENERATIVE ENGINE OPTIMIZATION</div>
+        <h1 class="hero-title">Optimize Your Web Presence for <span class="gradient-text">AI Search Engines</span></h1>
+        <p class="hero-subtitle">
+          AI 검색 엔진(ChatGPT, Perplexity, Gemini)이 당신의 웹사이트를 신뢰하고, 인용하며, 답변으로 채택할 확률을 분석합니다. 지금 URL을 입력하고 심층 평가서를 확인하세요.
+        </p>
+      </div>
+
+      <!-- Input Card -->
+      <div class="input-card card">
+        <form id="audit-form" class="audit-form">
+          <div class="input-wrapper">
+            <i data-lucide="globe" class="input-icon"></i>
+            <input 
+              type="url" 
+              id="website-url" 
+              placeholder="https://yourcompany.com" 
+              required
+            >
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span>Analyze Web GEO</span>
+            <i data-lucide="sparkles"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Crawler & Analysis Simulation Panel (Hidden Initially) -->
+    <section class="simulation-section card hidden" id="crawler-panel">
+      <div class="simulation-header">
+        <div class="status-indicator">
+          <span class="status-dot pulsing"></span>
+          <span id="simulation-status-text">Initializing AI Semantic Crawler...</span>
+        </div>
+        <span class="progress-percent" id="simulation-percent">0%</span>
+      </div>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="simulation-progress"></div>
+      </div>
+
+      <!-- Console output -->
+      <div class="console-box">
+        <div class="console-logs" id="console-logs">
+          <!-- Logs will be appended here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Report Dashboard (Hidden Initially) -->
+    <section class="dashboard-section hidden" id="report-dashboard">
+      
+      <div class="dashboard-title-area">
+        <div>
+          <h2 class="section-title">GEO Evaluation Report</h2>
+          <p class="section-subtitle" id="dashboard-target-url">Target: https://example.com</p>
+        </div>
+        <div class="badge-category" id="domain-category-badge">E-COMMERCE OPTIMIZED</div>
+      </div>
+
+      <!-- Grid 1: Overall Scores & Visibility -->
+      <div class="grid grid-2-col">
+        <!-- Main Circular Score Card -->
+        <div class="card glass score-card">
+          <div class="card-glow"></div>
+          <h3>Overall GEO Score</h3>
+          <div class="score-circle-wrapper">
+            <svg class="score-circle-svg" viewBox="0 0 100 100">
+              <circle class="circle-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circle-progress" id="overall-score-circle" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+            </svg>
+            <div class="score-text-box">
+              <span class="score-num" id="overall-score-num">0</span>
+              <span class="score-max">/100</span>
+            </div>
+          </div>
+          <div class="score-status" id="score-grade-text">ANALYZING...</div>
+          <p class="score-desc" id="score-summary-desc">
+            귀하의 웹사이트는 구조화된 통계와 AI 친화적 시맨틱 마크업을 강화하여 노출 확률을 추가로 확보할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- AI Engine Visibility Grid -->
+        <div class="card glass engine-visibility-card">
+          <h3>AI Engine Visibility Index</h3>
+          <p class="card-subtitle">각 주요 생성형 검색 엔진의 답변 채택 및 인용 빈도 예측치</p>
+          
+          <div class="engine-list">
+            <!-- ChatGPT Search -->
+            <div class="engine-item">
+              <div class="engine-info">
+                <div class="engine-logo-wrapper">
+                  <i data-lucide="message-square" class="engine-icon chatgpt-icon"></i>
+                  <span>OpenAI Search / ChatGPT</span>
+                </div>
+                <span class="engine-score-num" id="score-chatgpt">0%</span>
+              </div>
+              <div class="engine-progress-bar">
+                <div class="engine-progress-fill chatgpt-bar" id="bar-chatgpt" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <!-- Perplexity -->
+            <div class="engine-item">
+              <div class="engine-info">
+                <div class="engine-logo-wrapper">
+                  <i data-lucide="search" class="engine-icon perplexity-icon"></i>
+                  <span>Perplexity AI</span>
+                </div>
+                <span class="engine-score-num" id="score-perplexity">0%</span>
+              </div>
+              <div class="engine-progress-bar">
+                <div class="engine-progress-fill perplexity-bar" id="bar-perplexity" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Gemini -->
+            <div class="engine-item">
+              <div class="engine-info">
+                <div class="engine-logo-wrapper">
+                  <i data-lucide="sparkles" class="engine-icon gemini-icon"></i>
+                  <span>Google Gemini Search</span>
+                </div>
+                <span class="engine-score-num" id="score-gemini">0%</span>
+              </div>
+              <div class="engine-progress-bar">
+                <div class="engine-progress-fill gemini-bar" id="bar-gemini" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Claude / Web crawl -->
+            <div class="engine-item">
+              <div class="engine-info">
+                <div class="engine-logo-wrapper">
+                  <i data-lucide="bot" class="engine-icon claude-icon"></i>
+                  <span>Claude & Web Agents</span>
+                </div>
+                <span class="engine-score-num" id="score-claude">0%</span>
+              </div>
+              <div class="engine-progress-bar">
+                <div class="engine-progress-fill claude-bar" id="bar-claude" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid 2: Detailed 5 GEO Metrics -->
+      <div class="card glass metrics-container-card" id="metrics">
+        <div class="card-header-flex">
+          <div>
+            <h3>GEO Core 5 Metrics Audit</h3>
+            <p class="card-subtitle">AI 크롤러와 LLM이 평가하는 5가지 지향점 영역별 정밀 진단</p>
+          </div>
+          <span class="pulse-green-badge"><span class="pulse-dot"></span>Real-time Weighting Match</span>
+        </div>
+        
+        <div class="metrics-grid">
+          <!-- Metric 1: Semantic Density -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon-wrapper cyan">
+                <i data-lucide="binary"></i>
+              </div>
+              <div>
+                <h4>Semantic Density (의미론적 밀도)</h4>
+                <div class="metric-rating" id="rating-density">HIGH</div>
+              </div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-bg"><div class="metric-bar-fill bg-cyan" id="mbar-density" style="width: 0%"></div></div>
+              <span class="metric-pct" id="mpct-density">0%</span>
+            </div>
+            <p class="metric-critique" id="crit-density">
+              AI가 본문의 핵심 맥락을 요약하기 좋은 주요 전문 용어와 키워드의 밀도 분포 상태입니다.
+            </p>
+          </div>
+
+          <!-- Metric 2: Citation Worthiness -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon-wrapper purple">
+                <i data-lucide="quote"></i>
+              </div>
+              <div>
+                <h4>Citation Worthiness (인용 가치)</h4>
+                <div class="metric-rating" id="rating-citation">MEDIUM</div>
+              </div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-bg"><div class="metric-bar-fill bg-purple" id="mbar-citation" style="width: 0%"></div></div>
+              <span class="metric-pct" id="mpct-citation">0%</span>
+            </div>
+            <p class="metric-critique" id="crit-citation">
+              독자적인 통계 데이터, 전문가 의견, 수치적 팩트가 포함되어 AI가 답변 작성 시 신뢰할 만한 근거로 채택할 가능성입니다.
+            </p>
+          </div>
+
+          <!-- Metric 3: Readability & Structure -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon-wrapper green">
+                <i data-lucide="layout-grid"></i>
+              </div>
+              <div>
+                <h4>Readability & Structuring (구조적 가독성)</h4>
+                <div class="metric-rating" id="rating-structure">OPTIMAL</div>
+              </div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-bg"><div class="metric-bar-fill bg-green" id="mbar-structure" style="width: 0%"></div></div>
+              <span class="metric-pct" id="mpct-structure">0%</span>
+            </div>
+            <p class="metric-critique" id="crit-structure">
+              마크업 구조(Headers, Lists, Tables)가 LLM Parser의 토큰화 및 키-값 맵 구성에 미치는 긍정적 기여도입니다.
+            </p>
+          </div>
+
+          <!-- Metric 4: Brand Authority & Mentions -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon-wrapper red">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <div>
+                <h4>Brand Mention & Trust (브랜드 신뢰 및 언급)</h4>
+                <div class="metric-rating" id="rating-authority">LOW</div>
+              </div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-bg"><div class="metric-bar-fill bg-red" id="mbar-authority" style="width: 0%"></div></div>
+              <span class="metric-pct" id="mpct-authority">0%</span>
+            </div>
+            <p class="metric-critique" id="crit-authority">
+              외부 플랫폼(뉴스, 리뷰, 포럼 등)에서 본 도메인 및 브랜드가 AI 지식 그래프 내에서 함께 언급 및 긍정적으로 임베딩된 빈도입니다.
+            </p>
+          </div>
+
+          <!-- Metric 5: Direct Answer Capability -->
+          <div class="metric-card full-width-metric">
+            <div class="metric-header">
+              <div class="metric-icon-wrapper gold">
+                <i data-lucide="help-circle"></i>
+              </div>
+              <div>
+                <h4>Direct Answer Optimization (직접 답변 적합도)</h4>
+                <div class="metric-rating" id="rating-direct">HIGH</div>
+              </div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-bg"><div class="metric-bar-fill bg-gold" id="mbar-direct" style="width: 0%"></div></div>
+              <span class="metric-pct" id="mpct-direct">0%</span>
+            </div>
+            <p class="metric-critique" id="crit-direct">
+              FAQ 마크업, 질답 패턴 매칭, 의도 분석 결과에 근거해 AI 검색 엔진이 유저 질문에 대해 귀사의 사이트 요약을 직접 답변 카드로 활용할 가능성입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: AI Search Simulator -->
+      <section class="simulator-section" id="simulator">
+        <div class="section-header-centered">
+          <div class="badge">INTERACTIVE SIMULATION</div>
+          <h2>AI Search Engine Answer Simulator</h2>
+          <p class="section-subtitle">
+            주요 질문을 클릭하거나 직접 입력하여, 실제 AI 검색 엔진이 귀사 웹사이트를 소스로 활용해 어떻게 답변을 생산하고 인용하는지 검증해보세요.
+          </p>
+        </div>
+
+        <div class="card glass simulator-card">
+          <!-- Suggestion Questions -->
+          <div class="suggested-questions">
+            <span class="label-text"><i data-lucide="lightbulb" class="icon-sm"></i> Recommended Queries:</span>
+            <div class="queries-list" id="sim-suggested-queries">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Simulator Box -->
+          <div class="ai-box">
+            <div class="ai-box-header">
+              <div class="ai-tab active" id="tab-chatgpt-sim"><i data-lucide="message-square" class="icon-xs"></i> ChatGPT Search</div>
+              <div class="ai-tab" id="tab-perplexity-sim"><i data-lucide="search" class="icon-xs"></i> Perplexity</div>
+              <div class="window-controls">
+                <span class="dot-win close"></span>
+                <span class="dot-win minimize"></span>
+                <span class="dot-win maximize"></span>
+              </div>
+            </div>
+            
+            <div class="ai-box-content">
+              <!-- Chat Logs -->
+              <div class="chat-viewport" id="chat-viewport">
+                <div class="chat-placeholder" id="chat-placeholder">
+                  <i data-lucide="sparkles" class="pulsing-glow"></i>
+                  <p>위의 추천 질문 중 하나를 클릭하거나 하단 검색창에 AI 검색 엔진에 물어볼 질문을 직접 입력하세요.</p>
+                </div>
+              </div>
+              
+              <!-- Reference Sources Card Popover (Shown on Citation Hover) -->
+              <div class="citation-popover hidden" id="citation-popover">
+                <div class="popover-header">
+                  <span class="popover-source-badge">CITED SOURCE [1]</span>
+                  <span class="popover-match-badge" id="popover-match">Match 94%</span>
+                </div>
+                <div class="popover-body">
+                  <p class="popover-url" id="popover-url">https://yoursite.com/features</p>
+                  <blockquote class="popover-snippet" id="popover-snippet">
+                    "가장 독자적인 인용 데이터를 획득한 본문 스니펫이 여기에 노출되며 AI가 문장의 정합성을 판단하는 용도로 사용됩니다."
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Input Box -->
+            <div class="ai-box-footer">
+              <form id="sim-input-form" class="sim-input-form">
+                <input 
+                  type="text" 
+                  id="sim-input-field" 
+                  placeholder="AI 검색 엔진에 물어볼 질문을 입력하세요... (예: 해당 솔루션의 주요 장점은 무엇인가요?)"
+                  autocomplete="off"
+                >
+                <button type="submit" class="btn btn-primary btn-icon-only">
+                  <i data-lucide="arrow-up"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Optimization & Code Guide -->
+      <section class="guide-section" id="optimization-guide">
+        <div class="section-header-centered">
+          <div class="badge">ACTIONABLE REMEDIES</div>
+          <h2>GEO Implementation & Code Guide</h2>
+          <p class="section-subtitle">
+            AI 엔진이 데이터를 수집할 때 가시성과 신뢰도를 최대 300% 높일 수 있는 실제 웹사이트 텍스트 및 마크업 개선 방안입니다.
+          </p>
+        </div>
+
+        <div class="card glass code-guide-card">
+          <!-- Guide Tabs -->
+          <div class="guide-tabs" id="guide-tabs-container">
+            <!-- Dynamically populated tabs -->
+          </div>
+
+          <!-- Code Diff Display -->
+          <div class="code-diff-container">
+            <!-- Original Text / Code -->
+            <div class="diff-pane original-pane">
+              <div class="pane-header red-header">
+                <span>BEFORE (현재 상태 - AI 인지 취약)</span>
+                <i data-lucide="alert-circle" class="icon-sm"></i>
+              </div>
+              <div class="pane-body">
+                <pre><code class="language-html" id="code-before">데이터를 불러오는 중...</code></pre>
+              </div>
+            </div>
+
+            <!-- Optimized Text / Code -->
+            <div class="diff-pane optimized-pane">
+              <div class="pane-header green-header">
+                <span>AFTER (GEO 적용 - AI 최적화)</span>
+                <i data-lucide="check-circle" class="icon-sm"></i>
+              </div>
+              <div class="pane-body">
+                <pre><code class="language-html" id="code-after">데이터를 불러오는 중...</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Improvement Summary and Action Tip -->
+          <div class="action-tip-box">
+            <div class="tip-title">
+              <i data-lucide="zap" class="icon-sm text-gold"></i>
+              <span>SEO vs GEO 최적화 차이점 및 개선 효과</span>
+            </div>
+            <p class="tip-desc" id="guide-explanation">
+              로딩 중입니다...
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 GEO Audit Hub. Powered by Advanced Agentic Intelligence. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Include Application Code -->
+  <script src="analyzer.js"></script>
+</body>
+</html>
